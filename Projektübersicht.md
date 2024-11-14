@@ -8,3 +8,16 @@
  * Einfache Verwaltung: Benutzer können Passwörter hinzufügen, löschen, aktualisieren und organisieren.
  * Benutzerfreundlichkeit: Eine intuitive Benutzeroberfläche macht die Verwaltung einfach und zugänglich.
  * Sicherheit: Verwendung von Best Practices zur Passwortverschlüsselung und -verwaltung, um die Sicherheit der gespeicherten Daten zu gewährleisten.
+
+## Technologie-Stack
+
+Programmiersprache: Java
+Datenbank: SQLite zur lokalen Speicherung der verschlüsselten Passwörter
+Build-Tool: Maven oder Gradle (je nach Projektanforderungen)
+GUI: JavaFX für eine benutzerfreundliche, grafische Oberfläche. (Nach Projektanforderungen)
+
+## Installation und Nutzung
+
+Repository klonen: Lade das Repository auf dein lokales System herunter.
+Abhängigkeiten installieren: Stelle sicher, dass alle notwendigen Abhängigkeiten mithilfe des Build-Tools installiert sind.
+Starten: Führe die Anwendung über die IDE oder die Kommandozeile aus.
