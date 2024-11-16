@@ -8,7 +8,7 @@ Entities sind die zentralen, eindeutig identifizierbaren Objekte im System. Sie 
 
 Beschreibung: Repräsentiert einen Benutzer des Systems, der sich mit einem Master-Passwort authentifiziert.
 
-Attribute:
+**Attribute:**
 
 Id (Eindeutige Benutzerkennung)
 
@@ -18,7 +18,7 @@ MasterPassword (Verschlüsseltes Master-Passwort des Benutzers)
 
 Beschreibung: Repräsentiert eine Gruppe, in der Accounts organisiert werden.
 
-Attribute:
+**Attribute:**
 
 GroupName (Name der Gruppe, z. B. „Arbeit“ oder „Privat“)
 
@@ -30,7 +30,7 @@ Accounts (Liste von Accounts innerhalb der Gruppe)
 
 Beschreibung: Repräsentiert einen gespeicherten Account mit zugehörigen Login-Daten.
 
-Attribute:
+**Attribute:**
 
 Identifier (Eindeutige Bezeichnung für den Account, z. B. Website-Name)
 
@@ -38,11 +38,12 @@ LoginName (Benutzername oder E-Mail-Adresse des Accounts)
 
 Password (Verschlüsseltes Passwort des Accounts)
 
-Settings
+**Settings**
 
 Beschreibung: Repräsentiert die individuellen Einstellungen eines Benutzers.
 
-Attribute:
+**Attribute:**
+
 UserID (Referenz auf den Benutzer, für den die Einstellungen gelten)
 
 PasswordGeneratorCriteria (Kriterien zur Generierung von Passwörtern, siehe Value Objects)
@@ -59,7 +60,7 @@ PasswordGeneratorCriteria
 
 Beschreibung: Definiert die Kriterien zur Erstellung von sicheren Passwörtern.
 
-Attribute:
+**Attribute:**
 
 IncludeLowerCase (Ob Kleinbuchstaben enthalten sein sollen)
 
@@ -81,7 +82,7 @@ ClipboardTimeoutSetting
 
 Beschreibung: Bestimmt, wie lange kopierte Daten (z. B. LoginName oder Passwort) in der Zwischenablage verbleiben.
 
-Attribute:
+**Attribute:**
 
 TimeoutDuration (Zeitspanne in Sekunden)
 
@@ -89,6 +90,6 @@ MainGroupSetting
 
 Beschreibung: Gibt an, welche Gruppe beim Einloggen standardmäßig geöffnet werden soll.
 
-Attribute:
+**Attribute:**
 
 MainGroupIdentifier (Eindeutige Kennung der Hauptgruppe)
