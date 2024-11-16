@@ -2,18 +2,21 @@ Die Domain-Definition beschreibt die zentralen Konzepte und Objekte, die für da
 ## Entities
 
 Entities sind die zentralen, eindeutig identifizierbaren Objekte im System. Sie besitzen eine ID, die ihre Identität im Laufe der Zeit beibehält.
-User
+**User**
+
 Beschreibung: Repräsentiert einen Benutzer des Systems, der sich mit einem Master-Passwort authentifiziert.
 Attribute:
 Id (Eindeutige Benutzerkennung)
+
 MasterPassword (Verschlüsseltes Master-Passwort des Benutzers)
-Group
+**Group**
+
 Beschreibung: Repräsentiert eine Gruppe, in der Accounts organisiert werden.
 Attribute:
 GroupName (Name der Gruppe, z. B. „Arbeit“ oder „Privat“)
 UserID (Referenz auf den Benutzer, dem die Gruppe gehört)
 Accounts (Liste von Accounts innerhalb der Gruppe)
-Account
+**Account**
 Beschreibung: Repräsentiert einen gespeicherten Account mit zugehörigen Login-Daten.
 Attribute:
 Identifier (Eindeutige Bezeichnung für den Account, z. B. Website-Name)
