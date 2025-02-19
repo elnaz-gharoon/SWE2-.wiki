@@ -32,3 +32,12 @@ Die Klasse **PasswordGeneratorService** generiert zufällige Passwörter basiere
 
 Die Klasse **SecureStringService** dient der sicheren Codierung und Decodierung von Zeichenketten mithilfe von Base64. Sie stellt Methoden bereit, um sensible Informationen (z. B. Passwörter oder Tokens) in einer kodierten Form zu speichern und bei Bedarf wieder lesbar zu machen.
 
+Die Klasse AppConfig ist eine Spring-Konfigurationsklasse, die mit @Configuration annotiert ist. Sie stellt Beans bereit, die von Spring verwaltet werden und ermöglicht so eine manuelle Konfiguration von Abhängigkeiten anstelle von automatischer Dependency Injection.
+
+Die Klasse Account stellt die Account-Entität dar, die in der Datenbank gespeichert wird. Sie enthält grundlegende Informationen eines Benutzerkontos, darunter:
+
+id → Eindeutige Identifikationsnummer (UUID)
+name → Name des Kontoinhabers
+login → Benutzername für die Anmeldung
+
+
