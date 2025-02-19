@@ -25,4 +25,10 @@ Starten: Führe die Anwendung über die IDE oder die Kommandozeile aus.
 
 ## Klassenspezifische Erklärungen:
 
-Die Klasse**AccountService** wird als Service bezeichnet und ist dafür verantwortlich, alle Operationen im Zusammenhang mit Accounts zu verwalten. Dies umfasst das Erstellen, Abrufen, Aktualisieren und Löschen von Accounts.
+Die Klasse **AccountService** wird als Service bezeichnet und ist dafür verantwortlich, alle Operationen im Zusammenhang mit Accounts zu verwalten. Dies umfasst das Erstellen, Abrufen, Aktualisieren und Löschen von Accounts.
+
+
+Die Klasse **PasswordGeneratorService** generiert zufällige Passwörter basierend auf den angegebenen Kriterien (z. B. Länge, Verwendung von Symbolen, Zahlen und Großbuchstaben).
+
+Die Klasse **SecureStringService** dient der sicheren Codierung und Decodierung von Zeichenketten mithilfe von Base64. Sie stellt Methoden bereit, um sensible Informationen (z. B. Passwörter oder Tokens) in einer kodierten Form zu speichern und bei Bedarf wieder lesbar zu machen.
+
