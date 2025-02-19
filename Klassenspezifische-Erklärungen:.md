@@ -1,1 +1,0 @@
-Die Klasse##  AccountService wird als Service bezeichnet und ist dafür verantwortlich, alle Operationen im Zusammenhang mit Accounts zu verwalten. Dies umfasst das Erstellen, Abrufen, Aktualisieren und Löschen von Accounts.
