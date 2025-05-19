@@ -1,4 +1,4 @@
-### # Anforderung 
+###Anforderung 
 
 ## SOLID Prinzip:
 Eine Klasse sollte nur eine Aufgabe haben
