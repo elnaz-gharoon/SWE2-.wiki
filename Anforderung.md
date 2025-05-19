@@ -1,4 +1,4 @@
-###Anforderung 
+
 
 ## SOLID Prinzip:
 Eine Klasse sollte nur eine Aufgabe haben
@@ -9,6 +9,9 @@ Abhängigkeiten sollen auf Abstraktionen basieren, nicht auf konkreten Klassen
 „Wiederhole dich nicht“ – du sollst Redundanz vermeiden, d. h. kein doppelter Code.
 
 
+
+
+NOch
 
  UML-Diagramm vorher und nachher
 
