@@ -11,11 +11,4 @@ Abhängigkeiten sollen auf Abstraktionen basieren, nicht auf konkreten Klassen
 
 
 
-NOch
-
- UML-Diagramm vorher und nachher
-
- >= 10 Unit Tests, Einsatz von Mocks,  Code Coverage
-
- Works on any (reasonable) machine
 
