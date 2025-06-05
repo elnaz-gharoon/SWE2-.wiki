@@ -12,7 +12,7 @@
 ## Technologie-Stack
 
 Programmiersprache: Java
-Datenbank: SQLite zur lokalen Speicherung der verschlüsselten Passwörter
+Datenbank:  H2-Datenbank im Datei-Modus (./mydb) zur lokalen Speicherung der verschlüsselten Passwörter
 Build-Tool: Maven oder Gradle (je nach Projektanforderungen)
 GUI: JavaFX für eine benutzerfreundliche, grafische Oberfläche. (Nach Projektanforderungen)
 
