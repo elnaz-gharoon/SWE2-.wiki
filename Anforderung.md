@@ -9,9 +9,9 @@ Bei der Entwicklung des Projekts habe ich darauf geachtet, die fünf SOLID-Prinz
 ________________________________________
 ## Single Responsibility Principle (SRP) – Eine Klasse, eine Aufgabe-> done
 Jede der drei Klassen hat genau eine klar definierte Aufgabe:
-•	User steht für einen Benutzer mit ID und Benutzernamen.
-•	Account enthält Informationen wie Name, Login, Passwort und gehört zu einer bestimmten Kategorie.
-•	Category hilft dabei, Accounts besser zu organisieren.
+* User steht für einen Benutzer mit ID und Benutzernamen.
+* Account enthält Informationen wie Name, Login, Passwort und gehört zu einer bestimmten Kategorie.
+* Category hilft dabei, Accounts besser zu organisieren.
 In diesen Klassen sind nur die Daten enthalten, die zu ihrer Aufgabe passen. Alles, was mit Logik, Validierung oder Sicherheit zu tun hat, ist in andere Teile des Systems ausgelagert, zum Beispiel in sogenannte Services. Damit ist das Prinzip erfüllt.
 ________________________________________
 ## Open/Closed Principle (OCP) – Erweiterbar ohne Veränderung-> Done
@@ -38,22 +38,22 @@ So wurde das DRY-Prinzip im Projekt umgesetzt:
 
 ## 1. PasswordGeneratorService Klasse
 Die Passwort-Generierung ist ein gutes Beispiel: Statt die Logik zur Erzeugung sicherer Passwörter (mit Groß- und Kleinbuchstaben, Zahlen, Sonderzeichen usw.) an mehreren Stellen zu kopieren, gibt es eine zentrale Methode:
-public String generatePassword(int length, boolean includeSymbols, boolean includeNumbers, boolean includeUppercase)
+_`public String generatePassword(int length, boolean includeSymbols, boolean includeNumbers, boolean includeUppercase)`_
 Diese Methode kann überall dort aufgerufen werden, wo ein Passwort gebraucht wird – zum Beispiel beim Erstellen eines neuen Accounts. Für häufige Standardfälle gibt es sogar eine überladene Variante mit weniger Parametern. So bleibt der Code klar und flexibel, ohne doppelte Logik.
 
 ## 2. AccountService Klasse
 Auch beim Umgang mit Accounts wurde auf Wiederverwendbarkeit geachtet. Der AccountService enthält alle wichtigen Funktionen wie:
-•	Account erstellen
-•	Account suchen (nach ID oder Login)
-•	Account aktualisieren
-•	Account löschen
+* Account erstellen
+* Account suchen (nach ID oder Login)
+* Account aktualisieren
+* Account löschen
 Statt diese Vorgänge direkt in verschiedenen Teilen der Anwendung zu wiederholen, gibt es eine zentrale Stelle, die sich darum kümmert. Dadurch bleibt alles übersichtlich und konsistent.
 
 ## 3. UserServiceImpl Klasse
 Ähnlich wie beim AccountService kümmert sich der UserServiceImpl um alle Benutzer-bezogenen Aufgaben:
-•	Benutzer registrieren
-•	Benutzer finden (per ID oder Username)
-•	Benutzer löschen
+* Benutzer registrieren
+* Benutzer finden (per ID oder Username)
+* Benutzer löschen
 Zum Beispiel ist die Registrierung (registerNewUser) so umgesetzt, dass alle Prüfungen (wie: gibt es den Nutzer schon? neue UUID generieren?) an einer einzigen Stelle passieren. Das verhindert Fehler und sorgt dafür, dass alles einheitlich abläuft.
 
 ## Fazit
@@ -62,9 +62,9 @@ Das spart nicht nur Zeit beim Entwickeln, sondern macht den Code auch stabiler u
 
 # JUNIT -Test 
 Ich habe Unit Tests für alle Service- und Repository-Klassen geschrieben (PasswordGenerator, SecureString, User, Account, Category). Die Anwendung folgt dem Prinzip der Testbarkeit. Für zentrale Klassen wurden Unit Tests mit JUnit 5, Mockito und AssertJ entwickelt. Beispielhaft für 3 Klassen:
-•	PasswordGeneratorServiceTest: testet verschiedene Szenarien zur Passwortgenerierung (Länge, Zeichenarten etc.).
-•	SecureStringServiceTest: überprüft Base64-Kodierung/Dekodierung sowie Fehlerfälle bei ungültigen Eingaben.
-•	UserServiceImpTest: testet Methoden zum Finden und Löschen von Nutzern unter Verwendung von Mock-Repositories.
+* PasswordGeneratorServiceTest: testet verschiedene Szenarien zur Passwortgenerierung (Länge, Zeichenarten etc.).
+* SecureStringServiceTest: überprüft Base64-Kodierung/Dekodierung sowie Fehlerfälle bei ungültigen Eingaben.
+* UserServiceImpTest: testet Methoden zum Finden und Löschen von Nutzern unter Verwendung von Mock-Repositories.
 Diese Tests decken positive wie negative Pfade ab und zeigen, dass die Klassen unabhängig, modular und gut testbar strukturiert sind.
 
 
