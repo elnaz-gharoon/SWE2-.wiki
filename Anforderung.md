@@ -4,9 +4,70 @@
 Eine Klasse sollte nur eine Aufgabe haben
 Eine Unterklasse muss immer als Ersatz für die Basisklasse funktionieren
 Abhängigkeiten sollen auf Abstraktionen basieren, nicht auf konkreten Klassen
+Umsetzung der SOLID-Prinzipien im Projekt
+Bei der Entwicklung des Projekts habe ich darauf geachtet, die fünf SOLID-Prinzipien aus der objektorientierten Softwareentwicklung einzuhalten. Diese Prinzipien helfen dabei, den Code übersichtlich, gut wartbar, erweiterbar und testbar zu machen. Im Folgenden erkläre ich, wie diese Prinzipien konkret im Projekt, also vor allem bei den Klassen User, Account und Category, angewendet wurden: weitere Klassen wurden auch angewendet aber wird in diesem Beispiel nicht erwähnt:
+________________________________________
+## Single Responsibility Principle (SRP) – Eine Klasse, eine Aufgabe-> done
+Jede der drei Klassen hat genau eine klar definierte Aufgabe:
+•	User steht für einen Benutzer mit ID und Benutzernamen.
+•	Account enthält Informationen wie Name, Login, Passwort und gehört zu einer bestimmten Kategorie.
+•	Category hilft dabei, Accounts besser zu organisieren.
+In diesen Klassen sind nur die Daten enthalten, die zu ihrer Aufgabe passen. Alles, was mit Logik, Validierung oder Sicherheit zu tun hat, ist in andere Teile des Systems ausgelagert, zum Beispiel in sogenannte Services. Damit ist das Prinzip erfüllt.
+________________________________________
+## Open/Closed Principle (OCP) – Erweiterbar ohne Veränderung-> Done
+Die Klassen sind so aufgebaut, dass man sie leicht erweitern kann, ohne bestehenden Code zu verändern. Zum Beispiel kann man später einfach ein neues Feld wie E-Mail oder createdAt hinzufügen. Auch neue Klassen wie Tag oder SecurityQuestion lassen sich gut integrieren, ohne dass man die alten Klassen anfassen muss.
+Durch die Trennung in Services und Repositories bleibt das System flexibel und änderungsfreundlich.
+________________________________________
+## Liskov Substitution Principle (LSP) – Austauschbare Objekte-> done
+Zwar sind User, Account und Category keine Ober- und Unterklassen zueinander, aber das Prinzip zeigt sich in der restlichen Projektstruktur: Dort arbeite ich mit Interfaces wie IUserService oder IAccountService, die verschiedenen Implementierungen haben können. Zum Beispiel könnte man später eine spezielle Version eines Accounts einführen, etwa EncryptedAccount, die sich genauso verhält wie ein normaler Account – ohne dass der restliche Code angepasst werden muss.
+________________________________________
+## Interface Segregation Principle (ISP) – Nur was wirklich gebraucht wird-> done
+Im Projekt sind die Klassen so aufgebaut, dass sie nur die Methoden kennen oder nutzen, die sie wirklich brauchen. User, Account und Category müssen sich nicht mit Dingen wie Passwort-Validierung oder Login-Logik beschäftigen. Diese Aufgaben sind in anderen Modulen untergebracht.
+Außerdem sind die Interfaces, wie IAccountService oder IUserService, bewusst klein und übersichtlich gehalten – jedes Interface hat nur genau die Funktionen, die für den jeweiligen Bereich nötig sind.
+________________________________________
+##Dependency Inversion Principle (DIP) – Abhängigkeiten richtig steuern-_A>done
+Die Datenklassen (Entities) sind unabhängig von technischen Details wie Datenbankzugriff oder Sicherheitslogik. Statt direkt mit konkreten Klassen zu arbeiten, nutzt das System Abstraktionen – also Interfaces. Diese werden dann zum Beispiel in Controllern über Dependency Injection eingebunden.
+Ein gutes Beispiel: Der Controller kennt nur IAccountService, aber nicht die konkrete Umsetzung. Dadurch könnte man den Service später austauschen, ohne dass man den Controller ändern muss.
+
 ## DRY 
 
-„Wiederhole dich nicht“ – du sollst Redundanz vermeiden, d. h. kein doppelter Code.
+### „Wiederhole dich nicht“ – du sollst Redundanz vermeiden, d. h. kein doppelter Code.
+Ein weiteres wichtiges Prinzip, das ich im Projekt berücksichtigt habe, ist das sogenannte DRY-Prinzip („Don't Repeat Yourself“). Es bedeutet, dass man Wiederholungen im Code vermeiden sollte. Wenn bestimmte Logik mehrfach gebraucht wird, sollte sie einmal sauber implementiert und dann wiederverwendet werden. Das macht den Code übersichtlicher, leichter wartbar und verhindert unnötige Fehler.
+So wurde das DRY-Prinzip im Projekt umgesetzt:
+
+
+## 1. PasswordGeneratorService Klasse
+Die Passwort-Generierung ist ein gutes Beispiel: Statt die Logik zur Erzeugung sicherer Passwörter (mit Groß- und Kleinbuchstaben, Zahlen, Sonderzeichen usw.) an mehreren Stellen zu kopieren, gibt es eine zentrale Methode:
+public String generatePassword(int length, boolean includeSymbols, boolean includeNumbers, boolean includeUppercase)
+Diese Methode kann überall dort aufgerufen werden, wo ein Passwort gebraucht wird – zum Beispiel beim Erstellen eines neuen Accounts. Für häufige Standardfälle gibt es sogar eine überladene Variante mit weniger Parametern. So bleibt der Code klar und flexibel, ohne doppelte Logik.
+
+## 2. AccountService Klasse
+Auch beim Umgang mit Accounts wurde auf Wiederverwendbarkeit geachtet. Der AccountService enthält alle wichtigen Funktionen wie:
+•	Account erstellen
+•	Account suchen (nach ID oder Login)
+•	Account aktualisieren
+•	Account löschen
+Statt diese Vorgänge direkt in verschiedenen Teilen der Anwendung zu wiederholen, gibt es eine zentrale Stelle, die sich darum kümmert. Dadurch bleibt alles übersichtlich und konsistent.
+
+## 3. UserServiceImpl Klasse
+Ähnlich wie beim AccountService kümmert sich der UserServiceImpl um alle Benutzer-bezogenen Aufgaben:
+•	Benutzer registrieren
+•	Benutzer finden (per ID oder Username)
+•	Benutzer löschen
+Zum Beispiel ist die Registrierung (registerNewUser) so umgesetzt, dass alle Prüfungen (wie: gibt es den Nutzer schon? neue UUID generieren?) an einer einzigen Stelle passieren. Das verhindert Fehler und sorgt dafür, dass alles einheitlich abläuft.
+
+## Fazit
+Im gesamten Projekt wurde bewusst darauf geachtet, Code-Wiederholungen zu vermeiden. Wiederkehrende Aufgaben sind in zentrale Services ausgelagert, Methoden werden wo möglich überladen, und durch die Arbeit mit Interfaces lässt sich vieles mehrfach nutzen.
+Das spart nicht nur Zeit beim Entwickeln, sondern macht den Code auch stabiler und einfacher zu pflegen.
+
+# JUNIT -Test 
+Ich habe Unit Tests für alle Service- und Repository-Klassen geschrieben (PasswordGenerator, SecureString, User, Account, Category). Die Anwendung folgt dem Prinzip der Testbarkeit. Für zentrale Klassen wurden Unit Tests mit JUnit 5, Mockito und AssertJ entwickelt. Beispielhaft für 3 Klassen:
+•	PasswordGeneratorServiceTest: testet verschiedene Szenarien zur Passwortgenerierung (Länge, Zeichenarten etc.).
+•	SecureStringServiceTest: überprüft Base64-Kodierung/Dekodierung sowie Fehlerfälle bei ungültigen Eingaben.
+•	UserServiceImpTest: testet Methoden zum Finden und Löschen von Nutzern unter Verwendung von Mock-Repositories.
+Diese Tests decken positive wie negative Pfade ab und zeigen, dass die Klassen unabhängig, modular und gut testbar strukturiert sind.
+
+
 
 
 
