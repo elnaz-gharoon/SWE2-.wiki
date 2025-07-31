@@ -1,6 +1,6 @@
 
 
-## SOLID Prinzip:
+#  SOLID Prinzip:
 Eine Klasse sollte nur eine Aufgabe haben
 Eine Unterklasse muss immer als Ersatz für die Basisklasse funktionieren
 Abhängigkeiten sollen auf Abstraktionen basieren, nicht auf konkreten Klassen
@@ -29,7 +29,7 @@ ________________________________________
 Die Datenklassen (Entities) sind unabhängig von technischen Details wie Datenbankzugriff oder Sicherheitslogik. Statt direkt mit konkreten Klassen zu arbeiten, nutzt das System Abstraktionen – also Interfaces. Diese werden dann zum Beispiel in Controllern über Dependency Injection eingebunden.
 Ein gutes Beispiel: Der Controller kennt nur IAccountService, aber nicht die konkrete Umsetzung. Dadurch könnte man den Service später austauschen, ohne dass man den Controller ändern muss.
 
-## DRY 
+#  DRY 
 
 ### „Wiederhole dich nicht“ – du sollst Redundanz vermeiden, d. h. kein doppelter Code.
 Ein weiteres wichtiges Prinzip, das ich im Projekt berücksichtigt habe, ist das sogenannte DRY-Prinzip („Don't Repeat Yourself“). Es bedeutet, dass man Wiederholungen im Code vermeiden sollte. Wenn bestimmte Logik mehrfach gebraucht wird, sollte sie einmal sauber implementiert und dann wiederverwendet werden. Das macht den Code übersichtlicher, leichter wartbar und verhindert unnötige Fehler.
