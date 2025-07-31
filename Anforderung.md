@@ -67,6 +67,51 @@ Ich habe Unit Tests für alle Service- und Repository-Klassen geschrieben (Passw
 * UserServiceImpTest: testet Methoden zum Finden und Löschen von Nutzern unter Verwendung von Mock-Repositories.
 Diese Tests decken positive wie negative Pfade ab und zeigen, dass die Klassen unabhängig, modular und gut testbar strukturiert sind.
 
+# Domain Driven Design (DDD)
+
+In meinem Projekt habe ich Domain Driven Design (DDD) angewendet, um die fachlichen Bereiche – also Passwortverwaltung und Benutzerkonten – klar voneinander zu trennen und sauber in der Projektstruktur abzubilden.
+
+## Zentrale Domäne: Passwort-Management und Benutzerverwaltung
+
+Im Mittelpunkt des Projekts steht die sichere Verwaltung von Nutzerkonten. Dazu gehören Funktionen wie das Erstellen und Verwalten von Accounts, das Speichern von Benutzerinformationen sowie die Generierung sicherer Passwörter.
+
+## So wurde die Domäne in Code abgebildet
+
+Die Struktur des Projekts orientiert sich klar an den Prinzipien von DDD. Die wichtigsten Bereiche sind:
+
+* Entities (Paket: com.elnaz.Application.Data.Entities)
+Hier befinden sich die zentralen Klassen wie User und Account. Sie bilden die wichtigsten Geschäftsobjekte der Anwendung ab. Jedes Objekt besitzt eine eindeutige ID (UUID) und Felder wie username, login oder role. Diese Klassen beschreiben, was in der Domäne existiert.
+
+* Repositories (Paket: com.elnaz.Application.Data.Repositories)
+Für den Datenzugriff gibt es zu jeder Entity ein eigenes Repository-Interface – z. B. UserRepository oder AccountRepository. Diese Repositories kapseln den Zugriff auf die Datenbank (mittels Spring Data JPA) und stellen typische Methoden wie findById(), save() oder deleteById() bereit.
+
+* Services (Paket: com.elnaz.Application.Services.Implementations)
+Die eigentliche Geschäftslogik liegt in den Serviceklassen. Hier ein paar Beispiele:
+
+UserServiceImp: Kümmert sich um die Registrierung, das Finden und Löschen von Benutzern.
+
+AccountService: Verwaltet das Erstellen, Ändern und Abrufen von Accounts.
+
+PasswordGeneratorService: Zuständig für das Erzeugen sicherer Passwörter.
+
+DDD-Konzepte konkret umgesetzt
+
+### Entities:
+User und Account sind klassische DDD-Entities – also Objekte mit einer festen Identität, die sich im Laufe der Zeit verändern können.
+
+### Aggregate Roots:
+Jeder User und Account ist als eigene "Wurzel" eines Aggregats modelliert. Änderungen an diesen Objekten laufen kontrolliert über die jeweilige Serviceklasse.
+
+### Services:
+Logik, die sich nicht direkt einem bestimmten Entity zuordnen lässt (wie z. B. das Generieren von Passwörtern), ist als eigenständiger Service umgesetzt – ganz im Sinne von DDD.
+
+### Repositories:
+Die Repositories verbinden die fachliche Ebene mit der technischen Infrastruktur (z. B. Datenbank). Dadurch kann der Speichermechanismus bei Bedarf ausgetauscht werden, ohne dass sich die Domänenlogik ändern muss.
+
+### Fazit
+
+Durch die klare Trennung zwischen Entities, Services und Repositories bleibt die Struktur des Projekts übersichtlich und fachlich nachvollziehbar. DDD hat mir geholfen, die eigentlichen Anforderungen der Domäne „Passwort- und Benutzerverwaltung“ sauber im Code abzubilden – und gleichzeitig flexibel und erweiterbar zu bleiben.
+
 
 
 
