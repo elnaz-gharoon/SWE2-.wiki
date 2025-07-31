@@ -145,8 +145,6 @@ Ich habe beim Refactoring auch gezielt Tools genutzt – vor allem IntelliJ IDEA
 
 Also, Diese kleinen Verbesserungen haben geholfen, den Code Schritt für Schritt sauberer und stabiler zu machen.
 
-### Fazit
 
-Refactoring war ein kontinuierlicher Teil des Entwicklungsprozesses. Durch gezielte Aufräumarbeiten, Auslagerung von Verantwortlichkeiten und Nutzung von IDE-Werkzeugen konnte ich die Qualität und Wartbarkeit meines Codes deutlich verbessern – ohne die Funktionalität zu verändern.
 
 
