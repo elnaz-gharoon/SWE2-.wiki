@@ -113,8 +113,40 @@ Die Repositories verbinden die fachliche Ebene mit der technischen Infrastruktur
 Durch die klare Trennung zwischen Entities, Services und Repositories bleibt die Struktur des Projekts übersichtlich und fachlich nachvollziehbar. DDD hat mir geholfen, die eigentlichen Anforderungen der Domäne „Passwort- und Benutzerverwaltung“ sauber im Code abzubilden – und gleichzeitig flexibel und erweiterbar zu bleiben.
 
 
+# Refactoring – Verbesserungen während der Entwicklung
 
+Während der Entwicklung habe ich an mehreren Stellen Refactorings durchgeführt, um die Codequalität zu verbessern und Prinzipien wie Clean Code und das Single Responsibility Principle besser umzusetzen.
 
+* Beispiel 1: Klarere Aufgabentrennung im UserServiceImp
 
+Anfangs war der UserServiceImp für zu viele Dinge gleichzeitig zuständig – unter anderem für die Registrierung, Validierung, Passwort-Erzeugung und Löschung von Benutzern. Das machte die Klasse zu umfangreich und schwer testbar.
+
+Deshalb habe ich die Logik zur Passworterzeugung in eine eigene Klasse ausgelagert: den PasswordGeneratorService. Dieser kümmert sich nun ausschließlich um das Generieren sicherer Passwörter.
+
+Vorteil: Die Klassen sind jetzt übersichtlicher, besser wartbar und gezielter testbar.
+
+* Beispiel 2: Wiederholungen im Code reduziert
+
+Im AccountService war das Zuweisen einer UUID an neue Accounts an mehreren Stellen doppelt vorhanden. Ich habe diesen Code in eine gemeinsame Methode ausgelagert. Dadurch wurde Redundanz vermieden und die Lesbarkeit verbessert.
+
+* Beispiel 3: Unterstützung durch IDE und Tools
+
+Ich habe beim Refactoring auch gezielt Tools genutzt – vor allem IntelliJ IDEA und das Plugin SonarLint. Damit konnten automatisch Vorschläge zur Verbesserung gemacht werden, zum Beispiel:
+
+* Methoden ausgelagert (Extract Method)
+
+* alte Schleifen durch moderne for-each-Schleifen ersetzt
+
+* unnötig komplizierte Bedingungen vereinfacht
+
+* ungenutzte Variablen erkannt
+
+* mögliche NullPointerExceptions vermieden
+
+Also, Diese kleinen Verbesserungen haben geholfen, den Code Schritt für Schritt sauberer und stabiler zu machen.
+
+### Fazit
+
+Refactoring war ein kontinuierlicher Teil des Entwicklungsprozesses. Durch gezielte Aufräumarbeiten, Auslagerung von Verantwortlichkeiten und Nutzung von IDE-Werkzeugen konnte ich die Qualität und Wartbarkeit meines Codes deutlich verbessern – ohne die Funktionalität zu verändern.
 
 
