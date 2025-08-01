@@ -145,6 +145,22 @@ Ich habe beim Refactoring auch gezielt Tools genutzt – vor allem IntelliJ IDEA
 
 Also, Diese kleinen Verbesserungen haben geholfen, den Code Schritt für Schritt sauberer und stabiler zu machen.
 
+# Verwendete Entwurfsmuster
+
+Während der Umsetzung des Projekts habe ich gezielt einige bekannte Entwurfsmuster eingesetzt, um die Architektur übersichtlich zu halten und die Wiederverwendbarkeit zu verbessern.
+
+* Strategy Pattern im PasswordGeneratorService
+Für die Passwortgenerierung habe ich das Strategy Pattern angewendet. Die Idee dahinter: Unterschiedliche Anforderungen (z. B. mit oder ohne Sonderzeichen, Zahlen oder Großbuchstaben) lassen sich flexibel über Strategien abbilden. So bleibt die Logik überschaubar und kann bei Bedarf leicht erweitert oder angepasst werden.
+
+* Repository Pattern
+Durch die Verwendung von Spring Data JPA werden Repositories automatisch als Schnittstelle zwischen Anwendung und Datenbank genutzt. UserRepository und AccountRepository kapseln den Zugriff auf die Datenbank und bieten eine klare API für CRUD-Operationen. Damit wird die eigentliche Geschäftslogik vom Datenzugriff sauber getrennt.
+
+* Service Layer Pattern
+Die zentrale Geschäftslogik des Systems liegt in Services wie UserServiceImp oder AccountService. Diese Schicht sorgt dafür, dass Controller nicht mit zu viel Logik überladen werden und dass Datenzugriff und Businesslogik voneinander getrennt bleiben. Änderungen an der Logik können so erfolgen, ohne die restliche Anwendung zu beeinflussen.
+
+* Dependency Injection (DI)
+Die lose Kopplung zwischen den Komponenten wurde mit Hilfe von Spring automatisch über Dependency Injection realisiert. Statt Objekte manuell zu erstellen, werden benötigte Abhängigkeiten (wie Repositories oder Services) automatisch injiziert. Das macht den Code flexibler, testbarer und besser wartbar.
+
 
 
 
